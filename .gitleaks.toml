@@ -1,0 +1,8 @@
+title = "House of Thrift gitleaks"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Fichiers sans secrets"
+paths = ['''\.env\.example$''', '''design/''', '''package-lock\.json$''']

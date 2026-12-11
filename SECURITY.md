@@ -1,0 +1,23 @@
+# Politique de sécurité
+
+## Signaler une vulnérabilité
+
+Ne créez **pas** d'issue publique. Écrivez en privé au propriétaire du dépôt (GitHub : « Report a vulnerability » dans l'onglet Security). Réponse sous 72 h.
+
+## Principes
+
+- Aucun secret dans le dépôt : variables d'environnement, GitHub Secrets, variables Vercel.
+- Prix, frais de livraison et stock recalculés côté serveur uniquement.
+- Row Level Security activé sur toutes les tables Supabase, testé automatiquement.
+- Webhooks de paiement : signature vérifiée, idempotence, journalisation.
+- Aucune donnée de carte ni de compte Mobile Money stockée au-delà du strict nécessaire.
+
+## Secret divulgué
+
+1. Révoquer / faire tourner immédiatement la clé concernée.
+2. Prévenir le propriétaire du dépôt.
+3. Nettoyer l'historique si nécessaire et documenter l'incident (`docs/runbook.md`).
+
+## Contrôles automatisés
+
+Gitleaks (local + CI), CodeQL, `npm audit`, dependency-review, Dependabot.
