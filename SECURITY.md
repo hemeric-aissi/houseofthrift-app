@@ -20,4 +20,4 @@ Ne crÃ©ez **pas** d'issue publique. Ã‰crivez en privÃ© au propriÃ©taire du dÃ©pÃ
 
 ## ContrÃ´les automatisÃ©s
 
-Gitleaks (local + CI), `npm audit`, Dependabot. CodeQL et dependency-review sont désactivés : ils exigent GitHub Advanced Security sur dépôt privé (à réactiver si le dépôt devient public ou si GHAS est souscrit).
+Gitleaks (local + CI), `npm audit`, Dependabot, `eslint-plugin-security` (analyse statique dans le lint). CodeQL et dependency-review sont désactivés : ils exigent GitHub Advanced Security sur dépôt privé (à réactiver si le dépôt devient public ou si GHAS est souscrit).
