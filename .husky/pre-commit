@@ -1,0 +1,6 @@
+npx lint-staged
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks protect --staged --config .gitleaks.toml --redact
+else
+  echo "gitleaks introuvable en local : scan effectué en CI (bloquant). Installez-le : winget install Gitleaks.Gitleaks"
+fi

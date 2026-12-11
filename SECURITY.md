@@ -20,4 +20,4 @@ Ne créez **pas** d'issue publique. Écrivez en privé au propriétaire du dép�
 
 ## Contrôles automatisés
 
-Gitleaks (local + CI), CodeQL, `npm audit`, dependency-review, Dependabot.
+Gitleaks (local + CI), CodeQL, `npm audit`, dependency-review, Dependabot, `eslint-plugin-security` (analyse statique dans le lint).
