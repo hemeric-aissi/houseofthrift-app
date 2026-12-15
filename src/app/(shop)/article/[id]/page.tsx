@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AddToCartButton } from "@/components/shop/add-to-cart-button";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { isInMyCart } from "@/lib/cart/queries";
 import { CONDITION_LABELS, getProduct } from "@/lib/catalogue/queries";
 import { formatFcfa } from "@/lib/money";
 
@@ -64,7 +66,11 @@ export default async function ArticlePage({ params }: Props) {
       <hr className="border-line" />
       {product.description && <p className="text-muted">{product.description}</p>}
 
-      {product.sold ? <Button disabled>Pièce vendue</Button> : <Button>Ajouter au panier</Button>}
+      {product.sold ? (
+        <Button disabled>Pièce vendue</Button>
+      ) : (
+        <AddToCartButton productId={product.id} inCart={await isInMyCart(product.id)} />
+      )}
     </article>
   );
 }
