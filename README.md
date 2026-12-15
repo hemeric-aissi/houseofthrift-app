@@ -33,7 +33,7 @@ Voir `.env.example`. Les variables `NEXT_PUBLIC_*` sont publiques ; toutes les a
 ## Base de données et authentification (Supabase)
 
 1. Créer un projet Supabase et renseigner `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` et `NEXT_PUBLIC_SITE_URL` dans `.env.local`.
-2. Dans le SQL Editor, exécuter dans l'ordre `supabase/migrations/0001` à `0004`, puis `supabase/seed.sql`.
+2. Dans le SQL Editor, exécuter dans l'ordre `supabase/migrations/0001` à `0004`, puis `supabase/seed.sql`. En développement, `supabase/seed_demo.sql` ajoute 4 articles de démonstration (sans photo) pour tester la boutique.
 3. Vérifier l'isolation des données : exécuter `supabase/tests/rls.sql`. Le résultat attendu est l'erreur volontaire `RLS OK : N vérifications` (elle annule les écritures de test).
 4. Authentication > URL Configuration : Site URL = `NEXT_PUBLIC_SITE_URL`, et ajouter `<site>/auth/confirm` aux Redirect URLs. Activer la confirmation d'e-mail.
 5. Créer le premier administrateur après son inscription : `update public.profiles set role = 'admin' where id = (select id from auth.users where email = '<e-mail>');`
