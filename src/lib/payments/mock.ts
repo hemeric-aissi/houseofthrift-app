@@ -24,6 +24,10 @@ export const mockProvider: PaymentProvider = {
     return { providerReference: `mock_${paymentId}` };
   },
 
+  async refund() {
+    return { status: "refunded" };
+  },
+
   verifyWebhook(rawBody, headers) {
     if (!verifySignature(secret(), headers.get(MOCK_SIGNATURE_HEADER), rawBody)) {
       throw new InvalidSignatureError();

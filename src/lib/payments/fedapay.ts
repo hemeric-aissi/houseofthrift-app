@@ -69,6 +69,11 @@ export const fedapayProvider: PaymentProvider = {
     return { providerReference: String(id) };
   },
 
+  // L'envoi d'argent FedaPay (remboursement) n'est disponible que sur demande : traitement manuel.
+  async refund() {
+    return { status: "manual" };
+  },
+
   verifyWebhook(rawBody, headers) {
     const secret = process.env.FEDAPAY_WEBHOOK_SECRET ?? "";
     if (!verifySignature(secret, headers.get("x-fedapay-signature"), rawBody)) {
