@@ -32,4 +32,9 @@ export interface PaymentProvider {
    * Lève InvalidSignatureError si la signature est invalide ; retourne null pour un évènement ignoré.
    */
   verifyWebhook(rawBody: string, headers: Headers): WebhookEvent | null;
+  /** Rembourse un paiement encaissé. manual : à effectuer hors de l'application (puis à marquer remboursé). */
+  refund(req: {
+    providerReference: string;
+    amountFcfa: number;
+  }): Promise<{ status: "refunded" | "manual" }>;
 }
