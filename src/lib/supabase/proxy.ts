@@ -1,7 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-const PROTECTED = ["/compte", "/commande", "/paiement"];
+const PROTECTED = ["/compte", "/commande", "/paiement", "/confirmation"];
 
 // Rafraîchit la session Supabase et redirige les visiteurs non connectés.
 // Le contrôle du rôle admin est fait côté serveur dans requireAdmin().
