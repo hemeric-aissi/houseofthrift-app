@@ -40,6 +40,16 @@ Voir `.env.example`. Les variables `NEXT_PUBLIC_*` sont publiques ; toutes les a
 
 Le SMTP intégré de Supabase est limité en volume : configurer un SMTP dédié avant la production. Google OAuth s'active avec `NEXT_PUBLIC_GOOGLE_AUTH_ENABLED=true` après configuration du fournisseur dans Supabase.
 
+## Paiement Mobile Money
+
+- Interface `PaymentProvider` (`src/lib/payments/types.ts`) : `createCharge` et `verifyWebhook`. Fournisseurs : `mock` (démo, aucun débit) et `fedapay`.
+- Choix via `PAYMENT_PROVIDER=mock|fedapay`. Le mode `mock` est refusé sur Vercel en production.
+- La confirmation repose **uniquement** sur le webhook `POST /api/webhooks/payment` : signature HMAC vérifiée (rejeu limité à 5 min), traitement idempotent (`mark_payment_paid` / `mark_payment_failed` + table `payment_events`). Le navigateur ne fait que relire l'état en base.
+- Le montant est toujours lu depuis la commande en base, jamais depuis le navigateur.
+- Variables : `SUPABASE_SERVICE_ROLE_KEY` (obligatoire, serveur), `PAYMENT_MOCK_SECRET` (mode démo), `FEDAPAY_SECRET_KEY`, `FEDAPAY_WEBHOOK_SECRET`, `FEDAPAY_ENVIRONMENT` (`sandbox` ou `live`).
+- En mode `mock`, les boutons « Simuler la validation / un échec » émettent un évènement signé qui suit le même chemin qu'un vrai webhook.
+- FedaPay : intégration à valider de bout en bout avec les clés sandbox avant tout paiement réel. Déclarer l'URL `https://<domaine>/api/webhooks/payment` dans le tableau de bord FedaPay.
+
 ## Workflow Git
 
 - `main` (production) et `develop` (préproduction) sont protégées : Pull Request obligatoire, CI verte.
