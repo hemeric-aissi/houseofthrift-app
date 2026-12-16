@@ -74,3 +74,7 @@ Dans `design/`. Tokens et composants : `src/app/globals.css`, `src/components/ui
 ## Admin : commandes
 
 Liste par onglets (/admin/commandes?statut=), d�tail, boutons Accepter / �tape suivante, Refuser (motif obligatoire, remise en stock, remboursement). Avec FedaPay le remboursement est manuel : bouton � Marquer rembours� � apr�s envoi. Le mode mock rembourse instantan�ment.
+
+## Admin : articles
+
+Liste (/admin/articles), ajout (/admin/articles/nouveau) et modification. Les photos sont recadr�es en 4:5, compress�es en WebP dans le navigateur puis envoy�es dans le bucket product-images (�criture r�serv�e aux admins). Le stock et le statut ne sont jamais modifi�s depuis le formulaire : ils suivent le panier et les commandes.
