@@ -1,14 +1,8 @@
 import { createClient } from "@/lib/supabase/server";
 import { escapeLike, PRICE_RANGES, type CatalogueFilters } from "./filters";
 
-export type Condition = "neuf" | "tres_bon" | "bon" | "correct";
-
-export const CONDITION_LABELS: Record<Condition, string> = {
-  neuf: "Neuf",
-  tres_bon: "Très bon état",
-  bon: "Bon état",
-  correct: "État correct",
-};
+import type { Condition } from "./conditions";
+export { CONDITION_LABELS, type Condition } from "./conditions";
 
 export type CatalogueProduct = {
   id: string;
