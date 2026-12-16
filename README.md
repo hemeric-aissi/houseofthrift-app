@@ -78,3 +78,8 @@ Liste par onglets (/admin/commandes?statut=), d�tail, boutons Accepter / �ta
 ## Admin : articles
 
 Liste (/admin/articles), ajout (/admin/articles/nouveau) et modification. Les photos sont recadr�es en 4:5, compress�es en WebP dans le navigateur puis envoy�es dans le bucket product-images (�criture r�serv�e aux admins). Le stock et le statut ne sont jamais modifi�s depuis le formulaire : ils suivent le panier et les commandes.
+
+## Admin : clients et param�tres
+
+- /admin/clients : liste des clients (commandes, total d�pens�) et historique par client.
+- /admin/parametres : zones de livraison de Cotonou (ajout, modification, d�sactivation, suppression), adresse, horaires et t�l�phone de la boutique, repris au paiement et pour le retrait. Les commandes pass�es conservent le nom et le tarif de leur zone.
