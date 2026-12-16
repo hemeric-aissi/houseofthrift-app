@@ -26,7 +26,14 @@ export function OrdersTable({ rows }: { rows: AdminOrderRow[] }) {
           const b = orderBadge(o.status, o.method);
           return (
             <tr key={o.id} className="border-line border-t">
-              <td className="px-5 py-4 font-semibold">{o.reference}</td>
+              <td className="px-5 py-4 font-semibold">
+                <Link
+                  href={`/admin/commandes/${o.id}`}
+                  className="underline-offset-4 hover:underline"
+                >
+                  {o.reference}
+                </Link>
+              </td>
               <td className="px-5 py-4">{o.customer}</td>
               <td className="text-muted px-5 py-4">{formatOrderDate(o.createdAt)}</td>
               <td className="px-5 py-4 font-semibold">{formatFcfa(o.totalFcfa)}</td>
