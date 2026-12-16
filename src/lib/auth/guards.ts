@@ -31,3 +31,9 @@ export async function requireAdmin() {
   if (profile?.role !== "admin") redirect("/admin/connexion");
   return user;
 }
+
+export async function isAdminUser(userId: string) {
+  const supabase = await createClient();
+  const { data } = await supabase.from("profiles").select("role").eq("id", userId).single();
+  return data?.role === "admin";
+}
