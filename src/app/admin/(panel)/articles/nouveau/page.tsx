@@ -19,7 +19,9 @@ export default async function NewProductPage() {
         <p className="text-brown text-xs font-bold tracking-widest uppercase">
           Gestion du catalogue
         </p>
-        <h1 className="font-display text-6xl leading-none uppercase">Ajouter un article</h1>
+        <h1 className="font-display text-4xl leading-none uppercase lg:text-6xl">
+          Ajouter un article
+        </h1>
         <p className="text-muted">Préparez une fiche pour une nouvelle pièce de seconde main.</p>
       </header>
       <ProductForm categories={categories} />

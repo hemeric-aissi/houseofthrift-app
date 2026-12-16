@@ -18,7 +18,7 @@ export default async function AdminOrdersPage({ searchParams }: Props) {
     <>
       <header className="flex flex-col gap-2">
         <p className="text-brown text-xs font-bold tracking-widest uppercase">Gestion des ventes</p>
-        <h1 className="font-display text-6xl leading-none uppercase">Commandes</h1>
+        <h1 className="font-display text-4xl leading-none uppercase lg:text-6xl">Commandes</h1>
         <p className="text-muted">
           Filtrez les commandes par statut et ouvrez les dossiers à traiter.
         </p>

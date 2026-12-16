@@ -47,13 +47,15 @@ export default async function AdminOrderPage({ params }: Props) {
         ‹ Retour aux commandes
       </Link>
 
-      <header className="flex items-start justify-between gap-4">
+      <header className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex flex-col gap-2">
           <p className={eyebrow}>Détail de commande</p>
-          <h1 className="font-display text-6xl leading-none uppercase">{d.reference}</h1>
+          <h1 className="font-display text-4xl leading-none uppercase lg:text-6xl">
+            {d.reference}
+          </h1>
           <p className="text-muted">{formatOrderDate(o.created_at)}</p>
         </div>
-        <div className="flex items-start gap-4">
+        <div className="flex flex-wrap items-start gap-4">
           <OrderActions
             orderId={o.id}
             reference={d.reference}
@@ -71,9 +73,9 @@ export default async function AdminOrderPage({ params }: Props) {
         </p>
       )}
 
-      <div className="grid grid-cols-[minmax(0,2fr)_minmax(0,1fr)] gap-6">
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
         <div className="flex flex-col gap-6">
-          <section className={`${card} grid grid-cols-2`} aria-label="Client et réception">
+          <section className={`${card} grid gap-4 sm:grid-cols-2`} aria-label="Client et réception">
             <div className="flex flex-col gap-1">
               <h2 className={eyebrow}>Client</h2>
               <p className="font-semibold">{o.contact_name}</p>

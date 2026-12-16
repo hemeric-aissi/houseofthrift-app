@@ -23,7 +23,9 @@ export default async function EditProductPage({ params }: Props) {
         <p className="text-brown text-xs font-bold tracking-widest uppercase">
           Gestion du catalogue
         </p>
-        <h1 className="font-display text-6xl leading-none uppercase">Modifier un article</h1>
+        <h1 className="font-display text-4xl leading-none uppercase lg:text-6xl">
+          Modifier un article
+        </h1>
         <p>
           <Badge tone={product.sold ? "sold" : "good"}>
             {product.sold ? "Vendu" : "Disponible"}
