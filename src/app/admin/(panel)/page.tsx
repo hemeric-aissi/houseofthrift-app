@@ -31,16 +31,18 @@ export default async function AdminHomePage() {
 
   return (
     <>
-      <header className="flex items-start justify-between gap-4">
+      <header className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex flex-col gap-2">
           <p className="text-brown text-xs font-bold tracking-widest uppercase">Vue d’ensemble</p>
-          <h1 className="font-display text-6xl leading-none uppercase">Tableau de bord</h1>
+          <h1 className="font-display text-4xl leading-none uppercase lg:text-6xl">
+            Tableau de bord
+          </h1>
           <p className="text-muted">Suivez les ventes et les commandes de la boutique.</p>
         </div>
         <p className="rounded-ds border-line bg-surface border px-4 py-3 font-semibold">{today}</p>
       </header>
 
-      <section aria-label="Indicateurs" className="grid grid-cols-4 gap-4">
+      <section aria-label="Indicateurs" className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         {stats.map((s) => (
           <div
             key={s.label}
@@ -57,7 +59,7 @@ export default async function AdminHomePage() {
         className="rounded-ds border-line bg-surface border"
         aria-label="Dernières commandes"
       >
-        <div className="flex items-center justify-between p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 p-5">
           <div>
             <h2 className="font-display text-2xl uppercase">Dernières commandes</h2>
             <p className="text-muted text-sm">

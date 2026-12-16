@@ -31,7 +31,7 @@ export default async function AdminClientPage({ params }: Props) {
       </Link>
       <header className="flex flex-col gap-2">
         <p className="text-brown text-xs font-bold tracking-widest uppercase">Relation client</p>
-        <h1 className="font-display text-6xl leading-none uppercase">{client.name}</h1>
+        <h1 className="font-display text-4xl leading-none uppercase lg:text-6xl">{client.name}</h1>
       </header>
 
       <section className="rounded-ds border-line bg-surface border p-6">

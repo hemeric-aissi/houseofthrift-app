@@ -15,7 +15,7 @@ export default async function AdminSettingsPage() {
     <>
       <header className="flex flex-col gap-2">
         <p className="text-brown text-xs font-bold tracking-widest uppercase">Configuration</p>
-        <h1 className="font-display text-6xl leading-none uppercase">Paramètres</h1>
+        <h1 className="font-display text-4xl leading-none uppercase lg:text-6xl">Paramètres</h1>
         <p className="text-muted">Livraison à Cotonou et informations de la boutique.</p>
       </header>
 
