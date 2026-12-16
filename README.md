@@ -64,3 +64,9 @@ Vercel, intégration Git : `develop` → préproduction, `main` → production. 
 ## Maquettes
 
 Dans `design/`. Tokens et composants : `src/app/globals.css`, `src/components/ui/`.
+
+## Espace client
+
+- `/compte` : profil, acc�s aux commandes et panneau des adresses (derni�re adresse de livraison utilis�e).
+- `/compte/commandes` et `/compte/commandes/[id]` : historique, d�tail et frise de suivi (retrait : Pr�te � retirer / Retir�e ; livraison : En livraison / Livr�e).
+- Les commandes jamais pay�es (`awaiting_payment`) sont masqu�es de l'historique.
