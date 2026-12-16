@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { getUser } from "@/lib/auth/guards";
+import { allow, TOO_MANY_REQUESTS } from "@/lib/security/rate-limit";
 import { createClient } from "@/lib/supabase/server";
 import { mapReserveError } from "./errors";
 
@@ -17,6 +18,8 @@ export async function addToCart(productId: string): Promise<CartActionResult> {
 
   const user = await getUser();
   if (!user) redirect(`/connexion?next=${encodeURIComponent(`/article/${id.data}`)}`);
+
+  if (!(await allow("cart", user.id))) return { error: TOO_MANY_REQUESTS };
 
   const supabase = await createClient();
   // La réservation (verrou, stock, 15 min) est entièrement faite en base.

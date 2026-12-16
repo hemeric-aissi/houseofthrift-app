@@ -5,6 +5,7 @@ import { z } from "zod";
 import { requireUser } from "@/lib/auth/guards";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
+import { allow, TOO_MANY_REQUESTS } from "@/lib/security/rate-limit";
 import { getPaymentProvider } from "./index";
 import { applyPaymentEvent } from "./events";
 import { buildSignedMockEvent } from "./mock";
@@ -20,7 +21,8 @@ export async function startPayment(orderId: string, input: unknown): Promise<Pay
   if (!parsed.success)
     return { error: parsed.error.issues[0]?.message ?? "Vérifiez le formulaire" };
 
-  await requireUser(`/paiement/${orderId}`);
+  const user = await requireUser(`/paiement/${orderId}`);
+  if (!(await allow("payment", user.id))) return { error: TOO_MANY_REQUESTS };
   const supabase = await createClient();
 
   // Le montant vient de la commande en base (RLS : uniquement les commandes du client), jamais du navigateur.

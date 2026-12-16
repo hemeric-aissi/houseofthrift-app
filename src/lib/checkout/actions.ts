@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/auth/guards";
 import { createClient } from "@/lib/supabase/server";
+import { allow, TOO_MANY_REQUESTS } from "@/lib/security/rate-limit";
 import { checkoutSchema, mapOrderError } from "./schemas";
 
 export type CheckoutResult = { error?: string };
@@ -13,7 +14,8 @@ export async function createOrder(input: unknown): Promise<CheckoutResult> {
     return { error: parsed.error.issues[0]?.message ?? "Vérifiez le formulaire" };
   const v = parsed.data;
 
-  await requireUser("/commande");
+  const user = await requireUser("/commande");
+  if (!(await allow("order", user.id))) return { error: TOO_MANY_REQUESTS };
   const supabase = await createClient();
 
   // Sous-total, frais de livraison et disponibilité sont recalculés en base : le client n'envoie aucun montant.
