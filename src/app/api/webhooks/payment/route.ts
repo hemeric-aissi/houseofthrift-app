@@ -15,12 +15,13 @@ export async function POST(request: Request) {
     const event = provider.verifyWebhook(rawBody, request.headers);
     if (!event) return NextResponse.json({ received: true, ignored: true });
     const outcome = await applyPaymentEvent(provider.name, event);
-    if (outcome === "needs_refund")
-      console.error("[paiement] remboursement requis", event.providerReference);
+    // Message fixe : les valeurs venant de l'agrégateur ne sont jamais écrites dans les logs.
+    // Le paiement concerné est identifiable en base (statut refund_pending).
+    if (outcome === "needs_refund") console.error("[paiement] remboursement requis");
     return NextResponse.json({ received: true });
   } catch (e) {
     if (e instanceof InvalidSignatureError) return new NextResponse(null, { status: 401 });
-    console.error("[paiement] erreur webhook", e instanceof Error ? e.message : "inconnue");
+    console.error("[paiement] erreur webhook");
     // 500 : l'agrégateur réessaiera, et le traitement est idempotent.
     return new NextResponse(null, { status: 500 });
   }
