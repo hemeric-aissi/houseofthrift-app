@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { AddressSheet } from "@/components/shop/address-sheet";
 import { logout } from "@/lib/auth/actions";
-import { requireUser } from "@/lib/auth/guards";
+import { isAdminUser, requireUser } from "@/lib/auth/guards";
 import { getProfileContact } from "@/lib/checkout/queries";
 import { getLastAddress } from "@/lib/orders/queries";
 import Link from "next/link";
@@ -10,7 +10,11 @@ export const metadata: Metadata = { title: "Mon compte" };
 
 export default async function ComptePage() {
   const user = await requireUser("/compte");
-  const [profile, address] = await Promise.all([getProfileContact(user.id), getLastAddress()]);
+  const [profile, address, isAdmin] = await Promise.all([
+    getProfileContact(user.id),
+    getLastAddress(),
+    isAdminUser(user.id),
+  ]);
 
   return (
     <div className="flex flex-col gap-5">
@@ -51,6 +55,14 @@ export default async function ComptePage() {
             ›
           </span>
         </Link>
+        {isAdmin ? (
+          <Link href="/admin" className="flex items-center justify-between px-4 py-4 font-semibold">
+            Administration
+            <span aria-hidden className="text-muted">
+              ›
+            </span>
+          </Link>
+        ) : null}
         <AddressSheet address={address} />
         <form action={logout}>
           <button
