@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ButtonLink } from "@/components/ui/button";
 import { ProductCard } from "@/components/ui/product-card";
 import { getProducts } from "@/lib/catalogue/queries";
@@ -15,6 +16,15 @@ export default async function Home() {
       <p className="text-muted">
         Des vêtements de seconde main choisis un à un. Chaque pièce existe en un seul exemplaire.
       </p>
+      <Image
+        src="/images/hero.png"
+        alt="Une cliente souriante en veste en jean dans la boutique House of Thrift"
+        width={350}
+        height={270}
+        priority
+        sizes="(max-width: 480px) 100vw, 480px"
+        className="rounded-ds h-auto w-full object-cover"
+      />
       <ButtonLink href="/boutique">Découvrir les pièces →</ButtonLink>
 
       <hr className="border-line" />
