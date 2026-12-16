@@ -75,3 +75,9 @@ export async function logout(): Promise<void> {
   await supabase.auth.signOut();
   redirect("/");
 }
+
+export async function adminLogout(): Promise<void> {
+  const supabase = await createClient();
+  await supabase.auth.signOut();
+  redirect("/admin/connexion");
+}
