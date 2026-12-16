@@ -2,11 +2,15 @@ import { NextResponse } from "next/server";
 import { applyPaymentEvent } from "@/lib/payments/events";
 import { getPaymentProvider } from "@/lib/payments";
 import { InvalidSignatureError } from "@/lib/payments/types";
+import { allow, clientIp } from "@/lib/security/rate-limit";
 
 export const runtime = "nodejs";
 
 // Seule source de vérité pour confirmer un paiement : jamais le navigateur.
 export async function POST(request: Request) {
+  if (!(await allow("webhook", await clientIp()))) {
+    return new NextResponse(null, { status: 429, headers: { "Retry-After": "60" } });
+  }
   const rawBody = await request.text();
   if (rawBody.length > 100_000) return new NextResponse(null, { status: 413 });
 
