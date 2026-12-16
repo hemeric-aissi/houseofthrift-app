@@ -70,3 +70,7 @@ Dans `design/`. Tokens et composants : `src/app/globals.css`, `src/components/ui
 - `/compte` : profil, acc�s aux commandes et panneau des adresses (derni�re adresse de livraison utilis�e).
 - `/compte/commandes` et `/compte/commandes/[id]` : historique, d�tail et frise de suivi (retrait : Pr�te � retirer / Retir�e ; livraison : En livraison / Livr�e).
 - Les commandes jamais pay�es (`awaiting_payment`) sont masqu�es de l'historique.
+
+## Admin : commandes
+
+Liste par onglets (/admin/commandes?statut=), d�tail, boutons Accepter / �tape suivante, Refuser (motif obligatoire, remise en stock, remboursement). Avec FedaPay le remboursement est manuel : bouton � Marquer rembours� � apr�s envoi. Le mode mock rembourse instantan�ment.
