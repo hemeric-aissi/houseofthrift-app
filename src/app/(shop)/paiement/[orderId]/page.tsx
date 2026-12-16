@@ -1,39 +1,45 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { ButtonLink } from "@/components/ui/button";
+import { redirect } from "next/navigation";
+import { z } from "zod";
+import { PaymentForm } from "@/components/shop/payment-form";
 import { requireUser } from "@/lib/auth/guards";
-import { formatFcfa } from "@/lib/money";
-import { createClient } from "@/lib/supabase/server";
+import { getOrderWithPayment } from "@/lib/payments/queries";
 
 export const metadata: Metadata = { title: "Paiement" };
 
-type Props = { params: Promise<{ orderId: string }> };
+type Props = {
+  params: Promise<{ orderId: string }>;
+  searchParams: Promise<{ method?: string }>;
+};
 
-// Espace réservé : le choix du moyen de paiement arrive à l'étape (f).
-export default async function PaiementPage({ params }: Props) {
+export default async function PaiementPage({ params, searchParams }: Props) {
   const { orderId } = await params;
   await requireUser(`/paiement/${orderId}`);
-  if (!/^[0-9a-f-]{36}$/i.test(orderId)) notFound();
+  const { order, items } = await getOrderWithPayment(orderId);
+  if (order.status !== "awaiting_payment") redirect(`/confirmation/${orderId}`);
 
-  const supabase = await createClient();
-  const { data: order } = await supabase
-    .from("orders")
-    .select("total_fcfa, status")
-    .eq("id", orderId)
-    .maybeSingle();
-  if (!order) notFound();
+  const method = z
+    .enum(["mtn_momo", "moov_money"])
+    .catch("mtn_momo")
+    .parse((await searchParams).method);
 
   return (
     <div className="flex flex-col gap-5">
-      <h1 className="font-display text-5xl leading-none uppercase">Paiement</h1>
-      <p className="text-muted">
-        Votre commande est créée. Total à régler :{" "}
-        <strong className="text-ink">{formatFcfa(order.total_fcfa)}</strong>.
-      </p>
-      <p className="text-muted">Le paiement Mobile Money sera disponible très prochainement.</p>
-      <ButtonLink href="/panier" variant="outline">
-        Revenir au panier
-      </ButtonLink>
+      <header className="flex flex-col gap-2">
+        <p className="text-brown text-xs font-bold tracking-widest uppercase">Paiement / 02</p>
+        <h1 className="font-display text-5xl leading-none uppercase">Mobile Money</h1>
+        <p className="text-muted">Vérifiez l’opérateur et le numéro à débiter.</p>
+      </header>
+      <PaymentForm
+        orderId={orderId}
+        defaults={{ method, phone: order.contact_phone }}
+        recap={{
+          lines: items.map((i) => `${i.name} · Taille ${i.size}`),
+          subtotal: order.subtotal_fcfa,
+          fee: order.delivery_fee_fcfa,
+          total: order.total_fcfa,
+        }}
+      />
     </div>
   );
 }
